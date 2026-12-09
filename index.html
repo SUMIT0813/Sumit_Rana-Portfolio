@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#050203" />
+    <title>Sumit Kumar Rana | Frontend Web Developer</title>
+
+    <!-- Google Fonts: Syne, Inter, and JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External Stylesheet inside css/ folder -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Early Portrait Fallback Function -->
+    <script>
+      function createPortraitDataUri() {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+        <defs>
+          <radialGradient id="bgGlow" cx="50%" cy="38%" r="60%">
+            <stop offset="0%" stop-color="#7a0714"/>
+            <stop offset="55%" stop-color="#1d0407"/>
+            <stop offset="100%" stop-color="#050203"/>
+          </radialGradient>
+        </defs>
+        <rect width="600" height="800" fill="url(#bgGlow)"/>
+        <circle cx="300" cy="245" r="95" fill="#c58b6a"/>
+        <path d="M205 225 C205 145, 395 145, 395 225 C385 178, 215 178, 205 225 Z" fill="#140c0d"/>
+        <rect x="235" y="212" width="54" height="34" rx="7" fill="none" stroke="#ff9aa6" stroke-width="4"/>
+        <rect x="311" y="212" width="54" height="34" rx="7" fill="none" stroke="#ff9aa6" stroke-width="4"/>
+        <line x1="289" y1="226" x2="311" y2="226" stroke="#ff9aa6" stroke-width="4"/>
+        <path d="M242 285 Q300 335 358 285 Q350 342 300 344 Q250 342 242 285 Z" fill="#1b1012"/>
+        <path d="M130 800 C130 510, 210 385, 300 385 C390 385, 470 510, 470 800 Z" fill="#f5f2f3"/>
+        <polygon points="300,385 255,445 300,475 345,445" fill="#ffffff" stroke="#d4ccd0" stroke-width="2"/>
+        <text x="300" y="750" text-anchor="middle" fill="#ff9aa6" font-family="monospace" font-size="20" letter-spacing="4">SUMIT KUMAR RANA</text>
+      </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div id="preloader">
+      <div
+        class="font-mono text-xs tracking-widest mb-4"
+        style="color: var(--crimson); letter-spacing: 0.25em"
+      >
+        INITIALIZING PORTFOLIO // <span id="loader-percent">00</span>%
+      </div>
+      <div class="loader-spotlight">
+        THE DEVELOPER WHO TURNS IDEAS INTO SOFTWARE
+      </div>
+      <div class="loader-bar-track">
+        <div id="loader-bar"></div>
+      </div>
+    </div>
+
+    <!-- Ambient Background Effects -->
+    <canvas id="ember-canvas"></canvas>
+    <div class="cyber-grid"></div>
+    <div class="ambient-glow"></div>
+
+    <!-- Pill Navbar -->
+    <header class="nav-wrapper">
+      <nav class="glass-nav" aria-label="Primary Navigation">
+        <a href="#home" class="font-display nav-brand">
+          <span style="color: var(--crimson)">//</span>SUMIT<span
+            style="color: var(--crimson)"
+            >.</span
+          >
+        </a>
+        <ul class="nav-links" id="navbar-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button
+            type="button"
+            onclick="openResumeModal()"
+            class="btn-crimson nav-resume-btn"
+          >
+            RESUME
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle Menu"
+            aria-expanded="false"
+            onclick="toggleMobileMenu()"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Slide-Down Drawer -->
+      <div class="mobile-drawer" id="mobile-drawer">
+        <ul class="mobile-nav-links" id="mobile-navbar-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Text -->
+          <div>
+            <div class="hero-kicker">
+              <span>01. AMBITIOUS</span>
+              <span style="color: rgba(255, 255, 255, 0.25)">|</span>
+              <span>PERSISTENT</span>
+            </div>
+            <h1 class="hero-title">
+              <span class="name-line-1">SUMIT KUMAR</span>
+              <span class="name-line-2">RANA</span>
+            </h1>
+            <div class="hero-subtitle">
+              FRONTEND WEB DEVELOPER | CREATIVE PROBLEM-SOLVER
+            </div>
+            <p class="hero-desc">
+              Motivated Frontend Web Developer from Greater Noida West building
+              responsive, user-friendly websites with clean code, modern UI/UX,
+              and interactive web experiences.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn-crimson">
+                EXPLORE MY WORK
+                <span>&rarr;</span>
+              </a>
+              <a href="#contact" class="btn-outline"> GET IN TOUCH </a>
+            </div>
+            <div class="social-links-row">
+              <a
+                href="https://github.com/sumitkrana"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill"
+                aria-label="GitHub Profile"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  />
+                </svg>
+                <span>GITHUB</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/sumit-kumar-rana-03b932279/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill"
+                aria-label="LinkedIn Profile"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+                  />
+                </svg>
+                <span>LINKEDIN</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right 3D HUD Photo Card -->
+          <div class="hero-hud-wrapper">
+            <svg
+              class="hud-suspension"
+              viewBox="0 0 240 38"
+              fill="none"
+              aria-hidden="true"
+            >
+              <line
+                x1="120"
+                y1="2"
+                x2="35"
+                y2="38"
+                stroke="rgba(255,30,56,0.45)"
+                stroke-width="1.2"
+              />
+              <line
+                x1="120"
+                y1="2"
+                x2="205"
+                y2="38"
+                stroke="rgba(255,30,56,0.45)"
+                stroke-width="1.2"
+              />
+              <circle cx="120" cy="4" r="3.5" fill="#ff1e38" />
+            </svg>
+
+            <div class="hud-card-3d" id="hero-hud-card">
+              <div class="hud-bracket hud-tl"></div>
+              <div class="hud-bracket hud-tr"></div>
+              <div class="hud-bracket hud-bl"></div>
+              <div class="hud-bracket hud-br"></div>
+              <div class="laser-sweep"></div>
+
+              <img
+                id="hero-profile-img"
+                src="Sumit.png.webp"
+                alt="Sumit Kumar Rana"
+                onerror="
+                  this.onerror = null;
+                  this.src = createPortraitDataUri();
+                "
+              />
+
+              <div class="hud-status-bar">
+                <span
+                  style="
+                    color: #4ade80;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                  "
+                >
+                  <span
+                    style="
+                      width: 7px;
+                      height: 7px;
+                      border-radius: 50%;
+                      background: #4ade80;
+                      box-shadow: 0 0 8px #4ade80;
+                    "
+                  ></span>
+                  AVAILABLE FOR HIRE
+                </span>
+                <button
+                  type="button"
+                  class="photo-upload-btn"
+                  onclick="document.getElementById('photo-input').click()"
+                >
+                  CHANGE PHOTO
+                </button>
+                <input
+                  type="file"
+                  id="photo-input"
+                  accept="image/*"
+                  style="display: none"
+                  onchange="handlePhotoUpload(event)"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & 3D Lanyard Pass Section -->
+    <section id="about">
+      <div class="container">
+        <div class="section-kicker">02. PROFILE OVERVIEW</div>
+        <h2 class="section-heading">
+          ABOUT <span style="color: var(--crimson)">ME</span>
+        </h2>
+
+        <div class="bento-grid">
+          <!-- Bio Card -->
+          <div
+            class="glass-card"
+            style="
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+            "
+          >
+            <div>
+              <h3 style="font-size: 1.3rem; margin-bottom: 1rem; color: #fff">
+                Frontend Developer &amp; MCA Student
+              </h3>
+              <p
+                style="
+                  color: var(--text-muted);
+                  font-size: 0.94rem;
+                  margin-bottom: 1rem;
+                "
+              >
+                I am a motivated Frontend Web Developer based in
+                <strong style="color: #fff"
+                  >Greater Noida West, Uttar Pradesh</strong
+                >. Having completed my <strong style="color: #fff">BCA</strong>,
+                I am currently pursuing my
+                <strong style="color: #fff"
+                  >Master of Computer Applications (MCA) from Amity Online
+                  University</strong
+                >, building strong expertise in HTML, CSS, JavaScript, React,
+                and Python, Sql (Basic).
+              </p>
+              <p style="color: var(--text-muted); font-size: 0.94rem">
+                During my Web Developer internship at
+                <strong style="color: #fff"
+                  >Softication Technology Pvt. Ltd.</strong
+                >, I contributed to multiple live production websites, focusing
+                on responsive layouts, UI/UX refinement, and cross-device
+                compatibility.
+              </p>
+            </div>
+            <div
+              style="
+                margin-top: 1.5rem;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                font-family: &quot;JetBrains Mono&quot;, monospace;
+                font-size: 0.76rem;
+                color: var(--text-muted);
+              "
+            >
+              <span>Greater Noida West, UP</span>
+              <span>MCA (Pursuing) • BCA (Completed)</span>
+            </div>
+          </div>
+
+          <!-- Stats Bento -->
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-num">06+</div>
+              <div class="stat-label">Web Projects</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">04</div>
+              <div class="stat-label">Live Client Sites</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">#1</div>
+              <div class="stat-label">SDCMT Tech Fest</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Responsive UI</div>
+            </div>
+          </div>
+
+          <!-- Hanging 3D Lanyard Developer Pass -->
+          <div class="lanyard-stage">
+            <div class="lanyard-strap"></div>
+            <div class="lanyard-clip"></div>
+            <div class="id-badge-3d" id="lanyard-card">
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 0.95rem;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 0.7rem;
+                  color: var(--crimson);
+                "
+              >
+                <span>// DEV_PASS_2026</span>
+                <span>ID: SKR-01</span>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 0.95rem;
+                  margin-bottom: 1.1rem;
+                "
+              >
+                <img
+                  id="badge-profile-img"
+                  class="badge-avatar"
+                  src="Sumit.png.webp"
+                  alt="Sumit Kumar Rana"
+                  onerror="
+                    this.onerror = null;
+                    this.src = createPortraitDataUri();
+                  "
+                />
+                <div>
+                  <div
+                    style="
+                      font-family: &quot;Syne&quot;, sans-serif;
+                      font-weight: 800;
+                      font-size: 1.1rem;
+                      color: #fff;
+                    "
+                  >
+                    SUMIT K. RANA
+                  </div>
+                  <div
+                    style="
+                      font-family: &quot;JetBrains Mono&quot;, monospace;
+                      font-size: 0.72rem;
+                      color: var(--crimson);
+                    "
+                  >
+                    FRONTEND DEVELOPER
+                  </div>
+                  <div
+                    style="
+                      font-size: 0.76rem;
+                      color: var(--text-muted);
+                      margin-top: 2px;
+                    "
+                  >
+                    MCA • Amity Online University
+                  </div>
+                </div>
+              </div>
+              <div
+                style="
+                  background: rgba(255, 30, 56, 0.08);
+                  border: 1px solid rgba(255, 30, 56, 0.25);
+                  border-radius: 12px;
+                  padding: 0.75rem;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 0.72rem;
+                  color: #e2d8db;
+                "
+              >
+                <div>STACK: HTML • CSS • JS • REACT</div>
+                <div style="margin-top: 4px; color: var(--text-muted)">
+                  LOC: GREATER NOIDA WEST
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-kicker">
+          03. TECHNICAL ARSENAL (HOVER OR TAP ANY SKILL)
+        </div>
+        <h2 class="section-heading">
+          SKILLS &amp; <span style="color: var(--crimson)">TOOLS</span>
+        </h2>
+
+        <div class="skills-grid">
+          <div class="glass-card">
+            <div
+              class="font-mono text-xs mb-3"
+              style="color: var(--crimson); letter-spacing: 0.14em"
+            >
+              WEB TECHNOLOGIES
+            </div>
+            <div class="skill-pills">
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="HTML5"
+                data-desc="Semantic markup, SEO-friendly page architecture, accessible forms & modern web standards."
+                >HTML5</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="CSS3"
+                data-desc="Flexbox, CSS Grid, keyframe animations, glassmorphism & custom responsive styling."
+                >CSS3</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Responsive Web Design"
+                data-desc="Mobile-first layouts engineered to adapt seamlessly across phones, tablets & desktops."
+                >Responsive Web Design</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Bootstrap"
+                data-desc="Rapid UI prototyping with responsive grids, utility classes & reusable components."
+                >Bootstrap</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="UI/UX Principles"
+                data-desc="Visual hierarchy, clean typography, intuitive navigation & user-centered interface design."
+                >UI/UX Principles</span
+              >
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div
+              class="font-mono text-xs mb-3"
+              style="color: var(--crimson); letter-spacing: 0.14em"
+            >
+              PROGRAMMING LANGUAGES
+            </div>
+            <div class="skill-pills">
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="JavaScript (ES6+)"
+                data-desc="Interactive DOM manipulation, event handling, async logic & dynamic web features."
+                >JavaScript (ES6+)</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="React (Basic)"
+                data-desc="Component-based UI building, JSX syntax, props & state management fundamentals."
+                >React (Basic)</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Python (Basic)"
+                data-desc="Core programming logic, data structures, scripting & problem-solving fundamentals."
+                >Python (Basic)</span
+              >
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div
+              class="font-mono text-xs mb-3"
+              style="color: var(--crimson); letter-spacing: 0.14em"
+            >
+              TOOLS &amp; PLATFORMS
+            </div>
+            <div class="skill-pills">
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="GitHub"
+                data-desc="Version control, repository management, branching workflows & collaborative code hosting."
+                >GitHub</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="VS Code"
+                data-desc="Primary code editor with Emmet, extensions, live preview & debugging workflows."
+                >VS Code</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Vercel"
+                data-desc="Fast cloud deployment, continuous integration & hosting for modern web projects."
+                >Vercel</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Windows"
+                data-desc="Daily development environment, system configuration & productivity workflows."
+                >Windows</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Linux"
+                data-desc="Command-line navigation, file permissions & developer environment fundamentals."
+                >Linux</span
+              >
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div
+              class="font-mono text-xs mb-3"
+              style="color: var(--crimson); letter-spacing: 0.14em"
+            >
+              CORE STRENGTHS
+            </div>
+            <div class="skill-pills">
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Creative Design"
+                data-desc="Crafting modern, visually engaging layouts with attention to micro-interactions."
+                >Creative Design</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Problem-Solving"
+                data-desc="Debugging UI/logic issues methodically — #1 Rank holder at SDCMT Tech Fest."
+                >Problem-Solving</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Clean Code"
+                data-desc="Writing well-structured, readable, modular & maintainable HTML, CSS & JS."
+                >Clean Code</span
+              >
+              <span
+                class="skill-pill"
+                tabindex="0"
+                data-skill="Team Collaboration"
+                data-desc="Experience working alongside developers & designers on live client projects."
+                >Team Collaboration</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-kicker">04. SELECTED WORK</div>
+        <h2 class="section-heading">
+          FEATURED <span style="color: var(--crimson)">PROJECTS</span>
+        </h2>
+
+        <div class="projects-grid">
+          <!-- Project 01 -->
+          <article class="project-card reveal-3d" onclick="openProjectModal(0)">
+            <div>
+              <div class="project-preview-box">
+                <div class="preview-top-bar">
+                  <div class="window-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="preview-num">01</span>
+                </div>
+                <div class="mini-ui-card">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <span
+                      style="
+                        font-family: &quot;Syne&quot;, sans-serif;
+                        font-size: 0.65rem;
+                        font-weight: 800;
+                        color: #fff;
+                      "
+                      ><span style="color: var(--crimson)">//</span>SUMIT.</span
+                    >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.55rem;
+                        padding: 2px 6px;
+                        border-radius: 99px;
+                        background: rgba(255, 30, 56, 0.22);
+                        color: #ffb3bd;
+                      "
+                      >DARK / LIGHT</span
+                    >
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem">
+                    <div
+                      style="
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 6px;
+                        background: linear-gradient(135deg, #ff1e38, #700512);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-family: &quot;Syne&quot;, sans-serif;
+                        font-size: 0.6rem;
+                        font-weight: 800;
+                        color: #fff;
+                      "
+                    >
+                      SKR
+                    </div>
+                    <div style="flex: 1">
+                      <div
+                        style="
+                          height: 5px;
+                          width: 72%;
+                          background: rgba(255, 255, 255, 0.25);
+                          border-radius: 3px;
+                          margin-bottom: 4px;
+                        "
+                      ></div>
+                      <div
+                        style="
+                          height: 4px;
+                          width: 48%;
+                          background: rgba(255, 30, 56, 0.55);
+                          border-radius: 3px;
+                        "
+                      ></div>
+                    </div>
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.52rem;
+                        color: #4ade80;
+                        border: 1px solid rgba(74, 222, 128, 0.35);
+                        padding: 1px 5px;
+                        border-radius: 4px;
+                      "
+                      >VERCEL</span
+                    >
+                  </div>
+                </div>
+                <span class="preview-details-link">DETAILS &rarr;</span>
+              </div>
+
+              <div class="project-category">PERSONAL PROJECT</div>
+              <h3 class="project-title">Personal Portfolio Website</h3>
+              <p class="project-desc">
+                Responsive personal portfolio with light/dark theme toggle,
+                copy-email button, and smooth navigation deployed on Vercel.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Responsive Design</span>
+              <span class="project-tag">Vercel</span>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-card reveal-3d" onclick="openProjectModal(1)">
+            <div>
+              <div class="project-preview-box">
+                <div class="preview-top-bar">
+                  <div class="window-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="preview-num">02</span>
+                </div>
+                <div class="mini-ui-card">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.6rem;
+                        font-weight: 700;
+                        color: #fff;
+                      "
+                      >SANTU LMS</span
+                    >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.54rem;
+                        color: var(--crimson);
+                      "
+                      >78% COMPLETED</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      width: 100%;
+                      height: 4px;
+                      background: rgba(255, 255, 255, 0.1);
+                      border-radius: 4px;
+                      overflow: hidden;
+                    "
+                  >
+                    <div
+                      style="
+                        width: 78%;
+                        height: 100%;
+                        background: var(--crimson);
+                      "
+                    ></div>
+                  </div>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(3, 1fr);
+                      gap: 4px;
+                    "
+                  >
+                    <div class="mini-pill">HTML5</div>
+                    <div class="mini-pill">CSS3</div>
+                    <div class="mini-pill">JS ES6</div>
+                  </div>
+                </div>
+                <span class="preview-details-link">DETAILS &rarr;</span>
+              </div>
+
+              <div class="project-category">ONLINE LEARNING PLATFORM</div>
+              <h3 class="project-title">SANTU — Online Learning Platform</h3>
+              <p class="project-desc">
+                Responsive online education student dashboard featuring course
+                listings, sidebar navigation, user profile, and progress
+                tracking.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Bootstrap</span>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-card reveal-3d" onclick="openProjectModal(2)">
+            <div>
+              <div class="project-preview-box">
+                <div class="preview-top-bar">
+                  <div class="window-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="preview-num">03</span>
+                </div>
+                <div class="mini-ui-card">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.6rem;
+                        font-weight: 700;
+                        color: #fff;
+                      "
+                      >ATHLESTACK PRO</span
+                    >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.52rem;
+                        color: #4ade80;
+                      "
+                      >● LIVE</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: 1fr 1fr;
+                      gap: 5px;
+                    "
+                  >
+                    <div
+                      style="
+                        background: rgba(255, 255, 255, 0.04);
+                        border-radius: 5px;
+                        padding: 4px 6px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-family: &quot;Syne&quot;, sans-serif;
+                          font-size: 0.72rem;
+                          font-weight: 800;
+                          color: var(--crimson);
+                        "
+                      >
+                        120+
+                      </div>
+                      <div
+                        style="
+                          font-family: &quot;JetBrains Mono&quot;, monospace;
+                          font-size: 0.48rem;
+                          color: #9e9497;
+                        "
+                      >
+                        SPORTS CLUBS
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        background: rgba(255, 255, 255, 0.04);
+                        border-radius: 5px;
+                        padding: 4px 6px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-family: &quot;Syne&quot;, sans-serif;
+                          font-size: 0.72rem;
+                          font-weight: 800;
+                          color: #fff;
+                        "
+                      >
+                        99.8%
+                      </div>
+                      <div
+                        style="
+                          font-family: &quot;JetBrains Mono&quot;, monospace;
+                          font-size: 0.48rem;
+                          color: #9e9497;
+                        "
+                      >
+                        UI SPEED SCORE
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="preview-details-link">DETAILS &rarr;</span>
+              </div>
+
+              <div class="project-category">CLIENT LIVE SITE • INTERNSHIP</div>
+              <h3 class="project-title">Athlestack.com</h3>
+              <p class="project-desc">
+                Sports and athletic web platform built with responsive front-end
+                layouts and clean UI components during Softication internship.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">UI/UX</span>
+            </div>
+          </article>
+
+          <!-- Project 04 -->
+          <article class="project-card reveal-3d" onclick="openProjectModal(3)">
+            <div>
+              <div class="project-preview-box">
+                <div class="preview-top-bar">
+                  <div class="window-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="preview-num">04</span>
+                </div>
+                <div class="mini-ui-card">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.58rem;
+                        font-weight: 700;
+                        color: #fff;
+                      "
+                      >BLUECLAWS HEALTH</span
+                    >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.52rem;
+                        color: var(--crimson);
+                      "
+                      >72 BPM</span
+                    >
+                  </div>
+                  <svg
+                    viewBox="0 0 180 26"
+                    style="width: 100%; height: 22px"
+                    aria-hidden="true"
+                  >
+                    <polyline
+                      fill="none"
+                      stroke="#ff1e38"
+                      stroke-width="1.8"
+                      points="0,14 35,14 45,4 54,23 64,9 72,14 115,14 125,3 134,22 143,14 180,14"
+                    />
+                  </svg>
+                </div>
+                <span class="preview-details-link">DETAILS &rarr;</span>
+              </div>
+
+              <div class="project-category">HEALTHCARE WEB • INTERNSHIP</div>
+              <h3 class="project-title">Blueclaws-health.com</h3>
+              <p class="project-desc">
+                Responsive healthcare portal interface designed for clear
+                medical service navigation and seamless mobile accessibility.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Responsive</span>
+            </div>
+          </article>
+
+          <!-- Project 05 -->
+          <article class="project-card reveal-3d" onclick="openProjectModal(4)">
+            <div>
+              <div class="project-preview-box">
+                <div class="preview-top-bar">
+                  <div class="window-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="preview-num">05</span>
+                </div>
+                <div class="mini-ui-card">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.58rem;
+                        font-weight: 700;
+                        color: #fff;
+                      "
+                      >ALZAIN RESEARCH</span
+                    >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.52rem;
+                        color: #4ade80;
+                      "
+                      >+34.8% YoY</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      align-items: flex-end;
+                      gap: 5px;
+                      height: 24px;
+                      padding-top: 4px;
+                    "
+                  >
+                    <div
+                      style="
+                        flex: 1;
+                        height: 45%;
+                        background: rgba(255, 30, 56, 0.35);
+                        border-radius: 2px;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        flex: 1;
+                        height: 65%;
+                        background: rgba(255, 30, 56, 0.55);
+                        border-radius: 2px;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        flex: 1;
+                        height: 55%;
+                        background: rgba(255, 30, 56, 0.45);
+                        border-radius: 2px;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        flex: 1;
+                        height: 85%;
+                        background: rgba(255, 30, 56, 0.75);
+                        border-radius: 2px;
+                      "
+                    ></div>
+                    <div
+                      style="
+                        flex: 1;
+                        height: 100%;
+                        background: var(--crimson);
+                        border-radius: 2px;
+                      "
+                    ></div>
+                  </div>
+                </div>
+                <span class="preview-details-link">DETAILS &rarr;</span>
+              </div>
+
+              <div class="project-category">
+                CORPORATE RESEARCH • INTERNSHIP
+              </div>
+              <h3 class="project-title">Alzainresearchgroup.com</h3>
+              <p class="project-desc">
+                Corporate research and analytics group website engineered with
+                structured content sections and modern front-end styling.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Frontend</span>
+            </div>
+          </article>
+
+          <!-- Project 06 -->
+          <article class="project-card reveal-3d" onclick="openProjectModal(5)">
+            <div>
+              <div class="project-preview-box">
+                <div class="preview-top-bar">
+                  <div class="window-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="preview-num">06</span>
+                </div>
+                <div class="mini-ui-card">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.58rem;
+                        font-weight: 700;
+                        color: #fff;
+                      "
+                      >TNE INTERIOR</span
+                    >
+                    <span
+                      style="
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.52rem;
+                        color: var(--crimson);
+                      "
+                      >3D STUDIO</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: 1.4fr 1fr;
+                      gap: 5px;
+                      height: 24px;
+                    "
+                  >
+                    <div
+                      style="
+                        border: 1px dashed rgba(255, 30, 56, 0.5);
+                        border-radius: 4px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.5rem;
+                        color: #e6cfd3;
+                      "
+                    >
+                      VILLA PLAN
+                    </div>
+                    <div
+                      style="
+                        background: rgba(255, 30, 56, 0.18);
+                        border-radius: 4px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-family: &quot;JetBrains Mono&quot;, monospace;
+                        font-size: 0.5rem;
+                        color: #fff;
+                      "
+                    >
+                      GALLERY
+                    </div>
+                  </div>
+                </div>
+                <span class="preview-details-link">DETAILS &rarr;</span>
+              </div>
+
+              <div class="project-category">INTERIOR DESIGN • INTERNSHIP</div>
+              <h3 class="project-title">Tneinterior.in</h3>
+              <p class="project-desc">
+                Interior design and architecture showcase website featuring
+                visual galleries and smooth responsive grid layouts.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">UI Design</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience, Education & Achievements -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-kicker">05. JOURNEY &amp; CREDENTIALS</div>
+        <h2 class="section-heading">
+          EXPERIENCE &amp; <span style="color: var(--crimson)">EDUCATION</span>
+        </h2>
+
+        <div class="timeline-grid">
+          <div class="glass-card">
+            <div
+              class="font-mono text-xs mb-4"
+              style="color: var(--crimson); letter-spacing: 0.16em"
+            >
+              PROFESSIONAL EXPERIENCE
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="font-mono text-xs" style="color: var(--crimson)">
+                16 JAN 2025 – 16 APR 2025
+              </div>
+              <h3 style="font-size: 1.2rem; margin: 0.25rem 0; color: #fff">
+                Web Developer Intern
+              </h3>
+              <div
+                style="
+                  font-weight: 600;
+                  font-size: 0.9rem;
+                  color: #e2d6d9;
+                  margin-bottom: 0.65rem;
+                "
+              >
+                SOFTICATION TECHNOLOGY PVT. LTD.
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem">
+                Worked on multiple live websites including
+                <strong style="color: #fff"
+                  >Athlestack.com, Blueclaws-health.com,
+                  Alzainresearchgroup.com, and Tneinterior.in</strong
+                >, focusing on front-end development using HTML, CSS, and
+                JavaScript. Assisted in creating responsive designs, improving
+                UI/UX, and collaborating with the team to deliver functional web
+                solutions.
+              </p>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div
+              class="font-mono text-xs mb-4"
+              style="color: var(--crimson); letter-spacing: 0.16em"
+            >
+              EDUCATION &amp; ACHIEVEMENTS
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="font-mono text-xs" style="color: var(--crimson)">
+                PURSUING (CURRENT)
+              </div>
+              <h3 style="font-size: 1.2rem; margin: 0.25rem 0; color: #fff">
+                Master of Computer Applications (MCA)
+              </h3>
+              <div
+                style="
+                  font-weight: 600;
+                  font-size: 0.9rem;
+                  color: #e2d6d9;
+                  margin-bottom: 0.45rem;
+                "
+              >
+                AMITY ONLINE UNIVERSITY
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.88rem">
+                Currently pursuing postgraduate studies in Computer Applications
+                alongside modern full-stack &amp; frontend web development.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="font-mono text-xs" style="color: var(--crimson)">
+                2022 – 2025 • COMPLETED
+              </div>
+              <h3 style="font-size: 1.2rem; margin: 0.25rem 0; color: #fff">
+                Bachelor of Computer Applications (BCA)
+              </h3>
+              <div
+                style="
+                  font-weight: 600;
+                  font-size: 0.9rem;
+                  color: #e2d6d9;
+                  margin-bottom: 0.45rem;
+                "
+              >
+                SUNDERDEEP COLLEGE OF MANAGEMENT &amp; TECHNOLOGY (Aff. CCS
+                University)
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.88rem">
+                Successfully completed BCA and secured the
+                <strong style="color: #fff">Top Rank at SDCMT Tech Fest</strong
+                >, demonstrating strong technical skills and innovative
+                problem-solving abilities.
+              </p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="font-mono text-xs" style="color: var(--crimson)">
+                SPORTS &amp; LEADERSHIP
+              </div>
+              <h3 style="font-size: 1.1rem; margin: 0.25rem 0; color: #fff">
+                Sanskar Public School
+              </h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem">
+                Accomplished Kabaddi and Cricket player at the inter-school
+                level.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-kicker">06. INITIATE CONNECTION</div>
+        <h2 class="section-heading">
+          GET IN <span style="color: var(--crimson)">TOUCH</span>
+        </h2>
+
+        <div class="contact-grid">
+          <div
+            class="glass-card"
+            style="
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+            "
+          >
+            <div>
+              <h3 style="font-size: 1.4rem; margin-bottom: 0.85rem">
+                Let's Build Something Impactful
+              </h3>
+              <p
+                style="
+                  color: var(--text-muted);
+                  font-size: 0.94rem;
+                  margin-bottom: 1.75rem;
+                "
+              >
+                Currently seeking Frontend Web Developer opportunities and
+                freelance web projects. Feel free to reach out directly via
+                email, phone, or the message form.
+              </p>
+
+              <div class="contact-info-list">
+                <div class="contact-info-box">
+                  <div>
+                    <div
+                      class="font-mono text-xs"
+                      style="color: var(--crimson)"
+                    >
+                      EMAIL
+                    </div>
+                    <div
+                      style="
+                        font-size: 0.92rem;
+                        color: #fff;
+                        word-break: break-all;
+                      "
+                    >
+                      sumitkrana.cs@gmail.com
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="copyText('sumitkrana.cs@gmail.com', this)"
+                    class="photo-upload-btn"
+                  >
+                    COPY
+                  </button>
+                </div>
+
+                <div class="contact-info-box">
+                  <div>
+                    <div
+                      class="font-mono text-xs"
+                      style="color: var(--crimson)"
+                    >
+                      PHONE
+                    </div>
+                    <div style="font-size: 0.92rem; color: #fff">
+                      +91 8434753772
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="copyText('8434753772', this)"
+                    class="photo-upload-btn"
+                  >
+                    COPY
+                  </button>
+                </div>
+
+                <div class="contact-info-box">
+                  <div>
+                    <div
+                      class="font-mono text-xs"
+                      style="color: var(--crimson)"
+                    >
+                      GITHUB
+                    </div>
+                    <a
+                      href="https://github.com/sumitkrana"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style="
+                        font-size: 0.92rem;
+                        color: #fff;
+                        text-decoration: none;
+                        word-break: break-all;
+                      "
+                      >github.com/sumitkrana</a
+                    >
+                  </div>
+                  <a
+                    href="https://github.com/sumitkrana"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="photo-upload-btn"
+                    style="text-decoration: none"
+                    >OPEN</a
+                  >
+                </div>
+
+                <div class="contact-info-box">
+                  <div>
+                    <div
+                      class="font-mono text-xs"
+                      style="color: var(--crimson)"
+                    >
+                      LINKEDIN
+                    </div>
+                    <a
+                      href="https://www.linkedin.com/in/sumit-kumar-rana-03b932279/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style="
+                        font-size: 0.92rem;
+                        color: #fff;
+                        text-decoration: none;
+                        word-break: break-all;
+                      "
+                      >linkedin.com/in/sumit-kumar-rana-03b932279</a
+                    >
+                  </div>
+                  <a
+                    href="https://www.linkedin.com/in/sumit-kumar-rana-03b932279/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="photo-upload-btn"
+                    style="text-decoration: none"
+                    >OPEN</a
+                  >
+                </div>
+
+                <div
+                  class="contact-info-box"
+                  style="border-color: rgba(255, 255, 255, 0.08)"
+                >
+                  <div>
+                    <div
+                      class="font-mono text-xs"
+                      style="color: var(--crimson)"
+                    >
+                      LOCATION
+                    </div>
+                    <div style="font-size: 0.92rem; color: #fff">
+                      Greater Noida West, Uttar Pradesh 201301
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form
+            class="glass-card contact-form"
+            onsubmit="handleContactSubmit(event)"
+          >
+            <div>
+              <label
+                class="font-mono text-xs"
+                style="
+                  display: block;
+                  color: var(--text-muted);
+                  margin-bottom: 0.4rem;
+                "
+                >YOUR NAME</label
+              >
+              <input
+                type="text"
+                required
+                placeholder="Enter your name"
+                class="form-input"
+              />
+            </div>
+            <div>
+              <label
+                class="font-mono text-xs"
+                style="
+                  display: block;
+                  color: var(--text-muted);
+                  margin-bottom: 0.4rem;
+                "
+                >YOUR EMAIL</label
+              >
+              <input
+                type="email"
+                required
+                placeholder="Enter your email"
+                class="form-input"
+              />
+            </div>
+            <div>
+              <label
+                class="font-mono text-xs"
+                style="
+                  display: block;
+                  color: var(--text-muted);
+                  margin-bottom: 0.4rem;
+                "
+                >MESSAGE</label
+              >
+              <textarea
+                rows="4"
+                required
+                placeholder="Tell me about your project or role..."
+                class="form-input"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn-crimson"
+              style="justify-content: center; width: 100%"
+            >
+              SEND MESSAGE &rarr;
+            </button>
+            <div
+              id="form-status"
+              class="font-mono text-xs"
+              style="color: #4ade80; display: none; text-align: center"
+            >
+              Message prepared and ready for sumitkrana.cs@gmail.com!
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <div class="font-mono text-xs" style="color: var(--text-muted)">
+          &copy; 2026 <strong style="color: #fff">SUMIT KUMAR RANA</strong>. ALL
+          RIGHTS RESERVED.
+        </div>
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: &quot;JetBrains Mono&quot;, monospace;
+            font-size: 0.74rem;
+          "
+        >
+          <a
+            href="https://github.com/sumitkrana"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color: #f3e8ea; text-decoration: none"
+            >GITHUB</a
+          >
+          <span style="color: rgba(255, 255, 255, 0.2)">|</span>
+          <a
+            href="https://www.linkedin.com/in/sumit-kumar-rana-03b932279/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color: #f3e8ea; text-decoration: none"
+            >LINKEDIN</a
+          >
+        </div>
+        <div class="font-mono text-xs" style="color: var(--crimson)">
+          DESIGNED &amp; ENGINEERED WITH CLEAN CODE
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div
+      id="project-modal"
+      class="modal-backdrop"
+      onclick="if (event.target === this) closeProjectModal();"
+    >
+      <div class="modal-box">
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          aria-label="Close Project Modal"
+          class="modal-close-btn"
+        >
+          &times;
+        </button>
+        <div
+          id="modal-category"
+          class="font-mono text-xs mb-2"
+          style="color: var(--crimson); letter-spacing: 0.14em"
+        ></div>
+        <h3
+          id="modal-title"
+          style="font-size: 1.65rem; margin-bottom: 0.5rem"
+        ></h3>
+        <div
+          id="modal-role"
+          class="font-mono text-xs mb-4"
+          style="color: var(--text-muted)"
+        ></div>
+        <p
+          id="modal-desc"
+          style="color: #e4dadd; font-size: 0.95rem; margin-bottom: 1.25rem"
+        ></p>
+        <ul
+          id="modal-highlights"
+          style="
+            padding-left: 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+          "
+        ></ul>
+        <div id="modal-tags" class="project-tags"></div>
+      </div>
+    </div>
+
+    <!-- Embedded PDF Resume Viewer & Direct Download Modal -->
+    <div
+      id="resume-modal"
+      class="modal-backdrop"
+      onclick="if (event.target === this) closeResumeModal();"
+    >
+      <div class="modal-box resume-modal-box">
+        <div class="resume-modal-header">
+          <div>
+            <h2 style="font-size: 1.35rem; color: #fff">
+              SUMIT KUMAR RANA — RESUME
+            </h2>
+            <div class="font-mono text-xs" style="color: var(--crimson)">
+              Official PDF Document • Preview &amp; Download
+            </div>
+          </div>
+          <div class="resume-modal-actions">
+            <button
+              type="button"
+              onclick="downloadResumePDF()"
+              class="btn-crimson"
+              style="padding: 0.55rem 1.25rem; font-size: 0.74rem"
+            >
+              &#11015; DOWNLOAD RESUME
+            </button>
+            <button
+              type="button"
+              onclick="openResumeInNewTab()"
+              class="btn-outline"
+              style="padding: 0.5rem 1rem; font-size: 0.72rem"
+            >
+              OPEN FULL TAB
+            </button>
+            <button
+              type="button"
+              onclick="closeResumeModal()"
+              aria-label="Close Resume Modal"
+              style="
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                color: #fff;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                cursor: pointer;
+                font-size: 1.1rem;
+              "
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+        <div class="resume-viewer-container">
+          <iframe
+            id="resume-pdf-frame"
+            title="Sumit Kumar Rana Resume PDF"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- External JavaScript inside js/ folder -->
+    <script src="script.js"></script>
+  </body>
+</html>
