@@ -8,13 +8,13 @@ const loaderEl = document.getElementById("preloader");
 
 const loaderTimer = setInterval(() => {
   try {
-    pct += Math.floor(Math.random() * 14) + 8;
+    pct += Math.floor(Math.random() * 16) + 10;
     if (pct >= 100) {
       pct = 100;
       clearInterval(loaderTimer);
       setTimeout(() => {
         if (loaderEl) loaderEl.classList.add("hidden-loader");
-      }, 300);
+      }, 250);
     }
     if (pctEl) pctEl.textContent = String(pct).padStart(2, "0");
     if (barEl) barEl.style.width = pct + "%";
@@ -22,7 +22,7 @@ const loaderTimer = setInterval(() => {
     clearInterval(loaderTimer);
     if (loaderEl) loaderEl.classList.add("hidden-loader");
   }
-}, 50);
+}, 45);
 
 /* =========================================================
    2. DYNAMIC NAVBAR SCROLL SPY & MOBILE MENU DRAWER
@@ -46,6 +46,15 @@ function toggleMobileMenu(forceClose = false) {
 
 window.addEventListener("resize", () => {
   if (window.innerWidth > 768) {
+    toggleMobileMenu(true);
+  }
+});
+
+document.addEventListener("click", (e) => {
+  const drawer = document.getElementById("mobile-drawer");
+  const btn = document.getElementById("mobile-menu-btn");
+  if (!drawer || !btn || !drawer.classList.contains("open")) return;
+  if (!drawer.contains(e.target) && !btn.contains(e.target)) {
     toggleMobileMenu(true);
   }
 });
@@ -96,7 +105,7 @@ window.addEventListener(
 );
 
 /* =========================================================
-   3. FLOATING CRIMSON EMBERS PARTICLE CANVAS
+   3. FLOATING CRIMSON EMBERS PARTICLE CANVAS (SINGLE LOOP)
    ========================================================= */
 const canvas = document.getElementById("ember-canvas");
 const ctx = canvas ? canvas.getContext("2d") : null;
@@ -112,16 +121,19 @@ window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
 if (canvas && ctx) {
-  for (let i = 0; i < 65; i++) {
+  const count = window.innerWidth < 768 ? 35 : 65;
+  for (let i = 0; i < count; i++) {
     embers.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: Math.random() * 2.2 + 0.6,
+      r: Math.random() * 2.1 + 0.6,
       vx: (Math.random() - 0.5) * 0.35,
       vy: -(Math.random() * 0.65 + 0.2),
       alpha: Math.random() * 0.75 + 0.2,
     });
   }
+
+  let embersStarted = false;
 
   function animateEmbers() {
     try {
@@ -133,6 +145,9 @@ if (canvas && ctx) {
           p.y = canvas.height + 10;
           p.x = Math.random() * canvas.width;
         }
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255, 30, 56, ${p.alpha})`;
@@ -146,22 +161,30 @@ if (canvas && ctx) {
     requestAnimationFrame(animateEmbers);
   }
 
-  window.onload = function () {
-    animateEmbers();
-  };
-  setTimeout(() => {
-    if (!window.__embersStarted) {
-      window.__embersStarted = true;
+  function startEmbersOnce() {
+    if (!embersStarted) {
+      embersStarted = true;
       animateEmbers();
     }
-  }, 60);
+  }
+
+  if (document.readyState === "complete") {
+    startEmbersOnce();
+  } else {
+    window.addEventListener("load", startEmbersOnce, { once: true });
+    setTimeout(startEmbersOnce, 80);
+  }
 }
 
 /* =========================================================
-   4. 3D MOUSE TILT FOR HERO HUD & LANYARD ID BADGE
+   4. 3D MOUSE TILT FOR HERO HUD & LANYARD ID BADGE (DESKTOP)
    ========================================================= */
+const supportsFinePointer =
+  window.matchMedia &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
 const hudCard = document.getElementById("hero-hud-card");
-if (hudCard) {
+if (hudCard && supportsFinePointer) {
   hudCard.addEventListener("mousemove", (e) => {
     const rect = hudCard.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -174,7 +197,7 @@ if (hudCard) {
 }
 
 const lanyardCard = document.getElementById("lanyard-card");
-if (lanyardCard) {
+if (lanyardCard && supportsFinePointer) {
   lanyardCard.addEventListener("mousemove", (e) => {
     const rect = lanyardCard.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -235,11 +258,12 @@ if ("IntersectionObserver" in window) {
     (entries) => {
       entries.forEach((entry, idx) => {
         if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add("visible"), idx * 80);
+          setTimeout(() => entry.target.classList.add("visible"), idx * 70);
+          observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.1 },
+    { threshold: 0.08 },
   );
   revealCards.forEach((card) => observer.observe(card));
 } else {
@@ -721,7 +745,7 @@ function handleContactSubmit(e) {
 }
 
 /* =========================================================
-   10. INTERACTIVE SKILL HOVER & TAP HUD TOOLTIP
+   10. INTERACTIVE SKILL HOVER & MOBILE TAP HUD TOOLTIP
    ========================================================= */
 (function initSkillTooltips() {
   const skillPills = document.querySelectorAll(".skill-pill[data-desc]");
@@ -736,57 +760,87 @@ function handleContactSubmit(e) {
 
   const titleEl = tooltip.querySelector(".skill-tooltip-title");
   const descEl = tooltip.querySelector(".skill-tooltip-desc");
+  let activePill = null;
 
-  function positionTooltip(clientX, clientY) {
-    const pad = 14;
-    const rect = tooltip.getBoundingClientRect();
-    let left = clientX + 14;
-    let top = clientY - rect.height - 14;
+  function positionTooltip(anchorRect, clientX, clientY) {
+    const pad = 12;
+    const width = tooltip.offsetWidth || 260;
+    const height = tooltip.offsetHeight || 80;
 
-    if (left + rect.width > window.innerWidth - pad) {
-      left = window.innerWidth - rect.width - pad;
+    let left =
+      typeof clientX === "number"
+        ? clientX + 12
+        : anchorRect.left + anchorRect.width / 2 - width / 2;
+    let top =
+      typeof clientY === "number"
+        ? clientY - height - 12
+        : anchorRect.top - height - 10;
+
+    if (left + width > window.innerWidth - pad) {
+      left = window.innerWidth - width - pad;
     }
     if (left < pad) left = pad;
-    if (top < pad) {
-      top = clientY + 18;
-    }
 
-    tooltip.style.left = left + "px";
-    tooltip.style.top = top + "px";
+    if (top < pad + 56) {
+      top = Math.min(window.innerHeight - height - pad, anchorRect.bottom + 10);
+    }
+    if (top < pad) top = pad;
+
+    tooltip.style.left = Math.round(left) + "px";
+    tooltip.style.top = Math.round(top) + "px";
   }
 
-  function showTooltip(pill, x, y) {
+  function showTooltip(pill, clientX, clientY) {
+    if (activePill && activePill !== pill) {
+      activePill.classList.remove("active-pill");
+    }
+    activePill = pill;
+    pill.classList.add("active-pill");
+
     titleEl.textContent =
       "// " + (pill.dataset.skill || pill.textContent.trim());
     descEl.textContent = pill.dataset.desc || "";
     tooltip.classList.add("visible");
-    positionTooltip(x, y);
+
+    const rect = pill.getBoundingClientRect();
+    positionTooltip(rect, clientX, clientY);
   }
 
   function hideTooltip() {
     tooltip.classList.remove("visible");
+    if (activePill) {
+      activePill.classList.remove("active-pill");
+      activePill = null;
+    }
   }
 
   skillPills.forEach((pill) => {
-    pill.addEventListener("mouseenter", (e) => {
-      showTooltip(pill, e.clientX, e.clientY);
-    });
-    pill.addEventListener("mousemove", (e) => {
-      positionTooltip(e.clientX, e.clientY);
-    });
-    pill.addEventListener("mouseleave", hideTooltip);
+    if (supportsFinePointer) {
+      pill.addEventListener("mouseenter", (e) => {
+        showTooltip(pill, e.clientX, e.clientY);
+      });
+      pill.addEventListener("mousemove", (e) => {
+        positionTooltip(pill.getBoundingClientRect(), e.clientX, e.clientY);
+      });
+      pill.addEventListener("mouseleave", hideTooltip);
+    }
+
     pill.addEventListener("focus", () => {
-      const r = pill.getBoundingClientRect();
-      showTooltip(pill, r.left + r.width / 2, r.top);
+      showTooltip(pill);
     });
     pill.addEventListener("blur", hideTooltip);
+
     pill.addEventListener("click", (e) => {
       e.stopPropagation();
-      const r = pill.getBoundingClientRect();
-      showTooltip(pill, r.left + r.width / 2, r.top);
+      if (activePill === pill && tooltip.classList.contains("visible")) {
+        hideTooltip();
+      } else {
+        showTooltip(pill);
+      }
     });
   });
 
   document.addEventListener("click", hideTooltip);
   window.addEventListener("scroll", hideTooltip, { passive: true });
+  window.addEventListener("resize", hideTooltip);
 })();
